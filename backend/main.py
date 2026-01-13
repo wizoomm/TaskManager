@@ -6,7 +6,6 @@ import time
 app = Flask(__name__)
 CORS(app)
 
-# Initialize database with retry logic
 def init_db_with_retry(max_retries=5, delay=2):
     for attempt in range(max_retries):
         try:
@@ -21,9 +20,7 @@ def init_db_with_retry(max_retries=5, delay=2):
             else:
                 print(f"Failed to initialize database after {max_retries} attempts: {e}")
                 print("WARNING: Application will start but database operations may fail!")
-                # Не останавливаем приложение, чтобы можно было увидеть ошибки
 
-# Initialize database (не останавливаем приложение при ошибке)
 try:
     init_db_with_retry()
 except Exception as e:
